@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-body);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-mint: var(--mint);
+  --color-pale: var(--pale);
+  --color-butter: var(--butter);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-brand-strong: var(--brand-strong);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── Electro Mounia brand tokens ────────────────────────────
+   Enamel kitchen colours. Mint is the wall behind the appliances, pale mint the tile behind a
+   photo, butter marks a real discount. Tomato is kept for the one action that moves the purchase
+   forward (white text on it: 4.6:1). Text is a green-black ink. */
+:root {
+  --ink-base: #17211d;
+  --brand: #db3a1e;
+  --brand-strong: #b32c13; /* tomato text on white and pale mint */
+  --mint: #b5ebd2;
+  --pale: #eef7f2;
+  --butter: #ffe27a;
+  --background: #ffffff;
+  --foreground: var(--ink-base);
+  --card: #ffffff;
+  --card-foreground: var(--ink-base);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink-base);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: #e0efe7;
+  --secondary-foreground: var(--ink-base);
+  --muted: #eef7f2;
+  --muted-foreground: #52625b;
+  --accent: #dff3e9;
+  --accent-foreground: var(--ink-base);
+  --ink: var(--ink-base);
+  --ink-foreground: #f3faf6;
+  --success: #12805c;
+  --success-strong: #0e6a4c;
+  --destructive: #b3261e;
+  --border: #d9e6df;
+  --input: #a9bdb3;
+  --ring: var(--ink-base);
+  --chart-1: #db3a1e;
+  --chart-2: #17211d;
+  --chart-3: #12805c;
+  --chart-4: #7d9188;
+  --chart-5: #e0b020;
+  --radius: 0.75rem;
+  --shadow-card: none;
+  --shadow-lift: 0 18px 40px -20px rgb(23 33 29 / 0.35);
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink-base);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef7f2;
+  --sidebar-accent-foreground: var(--ink-base);
+  --sidebar-border: #d9e6df;
+  --sidebar-ring: var(--ink-base);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+  ::selection {
+    background: var(--butter);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Headline voice: heavy and tight. */
+@utility display {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8;
+}
+
+/* Prices: tabular figures so columns of prices line up. */
+@utility price {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Room for the mobile bottom navigation (64px + safe area). */
+@utility pb-bottom-nav {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.prose-store {
+  @apply text-[15px] leading-7 text-foreground/85;
+}
+.prose-store p { @apply mb-4; }
+.prose-store ul { @apply mb-4 list-disc ps-5; }
+.prose-store li { @apply mb-1; }
+.prose-store h2, .prose-store h3 { @apply mt-6 mb-3 font-semibold text-foreground; }
+
+/* ─── Arabic (RTL) ─────────────────────────────────────────
+   Rubik draws both scripts. Tight tracking would break joined Arabic letterforms, and Arabic
+   needs more line height than the Latin headings. */
+html:lang(ar) * {
+  letter-spacing: 0 !important;
+}
+html:lang(ar) :is(h1, h2, h3, .display) {
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
